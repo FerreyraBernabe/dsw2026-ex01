@@ -1,12 +1,12 @@
 ﻿namespace Dsw2026Ex01.Views
 {
-    public partial class ListarVehiculosView : Form
+    public partial class ListarVehiculosView : Form, IListarVehiculos
     {
         private Controlador? _controlador = null;
         public ListarVehiculosView()
         {
             InitializeComponent();
-            //_controlador = new Controlador();
+            _controlador = new Controlador(this);
             _controlador.ListarVehiculos();
         }
 

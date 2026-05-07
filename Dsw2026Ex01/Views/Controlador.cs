@@ -5,9 +5,9 @@ namespace Dsw2026Ex01.Views;
 
 public class Controlador
 {
-    private readonly ConsoleView _vista;
+    private readonly IListarVehiculos _vista;
 
-    public Controlador(ConsoleView vista)
+    public Controlador(IListarVehiculos vista)
     {
         _vista = vista;
     }

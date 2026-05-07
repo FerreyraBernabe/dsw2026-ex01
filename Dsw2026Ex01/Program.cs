@@ -15,6 +15,8 @@ namespace Dsw2026Ex01
             Persistencia.InicializarDatos();
             //ConsoleView consoleView = new ConsoleView();
             //consoleView.DibujarMenu();
+            IListarVehiculos vista1 = new ConsoleView();
+            IListarVehiculos vista2 = new ListarVehiculosView();
             Application.Run(new ListarVehiculosView());
         }
     }

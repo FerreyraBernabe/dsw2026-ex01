@@ -1,12 +1,12 @@
 ﻿namespace Dsw2026Ex01.Views;
 
-public class ConsoleView
+public class ConsoleView : IListarVehiculos
 {
     private Controlador _controlador;
 
     public ConsoleView()
     {
-        _controlador = new Controlador(this);
+        //_controlador = new Controlador(this);
     }
 
     public void DibujarMenu()
