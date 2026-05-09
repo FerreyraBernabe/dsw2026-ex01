@@ -1,57 +1,73 @@
 namespace Dsw2026Ex01.Services;
 using Dsw2026Ex01.Domain;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 public class Validador
 {
     /// <summary>
     /// Valida múltiples objetos de diferentes tipos.
     /// </summary>
-    public List<string> ValidarMultiplesObjetos(params object[] objetos)
+
+    public List<string> ValidarMultiplesObjetos(params object[] objetos) 
     {
         var errores = new List<string>();
-
         if (objetos == null || objetos.Length == 0)
         {
             errores.Add("No se proporcionaron objetos para validar");
             return errores;
         }
-
-        foreach (var obj in objetos)
+        foreach (IValidate obj in objetos) 
         {
-            if (obj is Vehiculo vehiculo)
-            {
-                var erroresVehiculo = ValidarVehiculo(vehiculo);
-                if (erroresVehiculo.Count > 0)
-                {
-                    errores.Add($"[Vehículo {vehiculo.Patente}]:");
-                    errores.AddRange(erroresVehiculo);
-                }
-            }
-            else if (obj is Sucursal sucursal)
-            {
-                var erroresSucursal = ValidarSucursal(sucursal);
-                if (erroresSucursal.Count > 0)
-                {
-                    errores.Add($"[Sucursal {sucursal.Codigo}]:");
-                    errores.AddRange(erroresSucursal);
-                }
-            }
-            else if (obj is Responsable responsable)
-            {
-                var erroresResponsable = ValidarResponsable(responsable);
-                if (erroresResponsable.Count > 0)
-                {
-                    errores.Add($"[Responsable {responsable.Nombre}]:");
-                    errores.AddRange(erroresResponsable);
-                }
-            }
-            else
-            {
-                errores.Add($"Tipo no soportado: {obj.GetType().Name}");
-            }
+            errores.AddRange(obj.Validar());
         }
         return errores;
     }
+    //public List<string> ValidarMultiplesObjetos(params object[] objetos)
+    //{
+    //    var errores = new List<string>();
+    //    if (objetos == null || objetos.Length == 0)
+    //    {
+    //        errores.Add("No se proporcionaron objetos para validar");
+    //        return errores;
+    //    }
+    //    errores.Add($"[{}]");
+
+    //    foreach (var obj in objetos)
+    //    {
+    //        if (obj is Vehiculo vehiculo)
+    //        {
+    //            var erroresVehiculo = ValidarVehiculo(vehiculo);
+    //            if (erroresVehiculo.Count > 0)
+    //            {
+    //                errores.Add($"[Vehículo {vehiculo.Patente}]:");
+    //                errores.AddRange(erroresVehiculo);
+    //            }
+    //        }
+    //        else if (obj is Sucursal sucursal)
+    //        {
+    //            var erroresSucursal = ValidarSucursal(sucursal);
+    //            if (erroresSucursal.Count > 0)
+    //            {
+    //                errores.Add($"[Sucursal {sucursal.Codigo}]:");
+    //                errores.AddRange(erroresSucursal);
+    //            }
+    //        }
+    //        else if (obj is Responsable responsable)
+    //        {
+    //            var erroresResponsable = ValidarResponsable(responsable);
+    //            if (erroresResponsable.Count > 0)
+    //            {
+    //                errores.Add($"[Responsable {responsable.Nombre}]:");
+    //                errores.AddRange(erroresResponsable);
+    //            }
+    //        }
+    //        else
+    //        {
+    //            errores.Add($"Tipo no soportado: {obj.GetType().Name}");
+    //        }
+    //    }
+    //    return errores;
+    //}
 
     private List<string> ValidarVehiculo(Vehiculo vehiculo)
     {
