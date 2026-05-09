@@ -23,6 +23,7 @@ namespace Dsw2026Ex01
             Console.WriteLine("╚═══════════════════════════════════════════════════════════╝\n");
 
             var validador = new Validador();
+            //var validador = new ValidadorConInterfaz();
             var vehiculos = Persistencia.GetVehiculos();
 
             // Obtener algunos objetos para validar
